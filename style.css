@@ -64,7 +64,7 @@ p{margin:0 0 1em}
 .nag-tel,.burger{display:none}
 
 /* pierwszy ekran: układ dzielony, panel w kolorze logo + zdjęcie w natywnym rozmiarze */
-.hero{position:relative;margin-top:var(--nag);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100svh - var(--nag));max-height:980px;background:var(--graf);color:#fff;overflow:hidden}
+.hero{position:relative;margin-top:var(--nag);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100svh - var(--nag)),860px);background:var(--graf);color:#fff;overflow:hidden}
 .hero-t{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,5vw,88px) clamp(28px,4vw,72px) clamp(56px,6vw,96px) max(20px,calc((100vw - 1240px)/2))}
 .hero-t>*{max-width:600px}
 .hero-adr{margin:0 0 18px;font-size:16px;color:rgba(255,255,255,.78);font-weight:500}
