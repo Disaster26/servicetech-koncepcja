@@ -264,6 +264,7 @@ p{margin:0 0 1em}
 .stopka li{margin:0 0 6px}
 .stopka a{color:#fff;text-decoration:none}
 .stopka a:hover{text-decoration:underline}
+.stopka p a{text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px}
 .stopka p,.stopka li{overflow-wrap:anywhere}
 .st-logo{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:16px}
 .st-logo svg{width:70px}
