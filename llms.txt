@@ -1,0 +1,20 @@
+# Service Tech Sp. z o.o.
+
+> Polska firma spawalnicza z Sieniawy (ul. Kościuszki 42G, 37-530 Sieniawa). Podwykonawca prac montażowo-spawalniczych metodą TIG w zakładach przemysłowych w całej Europie. Tel. +48 512 754 804, biuro@servicetech.com.pl.
+
+## Strony
+- [Strona główna](https://servicetech.com.pl/)
+- [O nas](https://servicetech.com.pl/o-nas.html)
+- [Oferta](https://servicetech.com.pl/oferta.html)
+- [Spawanie TIG i orbitalne](https://servicetech.com.pl/spawanie-tig-orbitalne.html)
+- [Instalacje ze stali nierdzewnej](https://servicetech.com.pl/instalacje-ze-stali-nierdzewnej.html)
+- [Montaż i spawanie zbiorników](https://servicetech.com.pl/montaz-zbiornikow.html)
+- [Demontaże i relokacje linii](https://servicetech.com.pl/demontaze-i-relokacje.html)
+- [Realizacje](https://servicetech.com.pl/realizacje.html)
+- [Praca](https://servicetech.com.pl/praca.html)
+- [Kontakt](https://servicetech.com.pl/kontakt.html)
+- [Polityka prywatności](https://servicetech.com.pl/polityka-prywatnosci.html)
+
+## Wersje językowe
+- Deutsch: https://servicetech.com.pl/de/
+- English: https://servicetech.com.pl/en/
