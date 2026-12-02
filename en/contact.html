@@ -54,7 +54,8 @@
   <div><svg class="rura" viewBox="0 0 118 30" aria-hidden="true"><path class="r-s" d="M4 6h44c9 0 11 4 11 11v2c0 6 3 8 9 8h8"/><path class="r-sp" d="M28 2v8M64 23v8"/><path class="r-t" d="M88 6h26M101 6v20"/></svg><p class="adr">Service Tech Sp. z o.o.<br>ul. Kościuszki 42G, 37-530 Sieniawa<br>Poland</p>
     <ul class="tel-l"><li><span>Office</span><a href="tel:+48512754804">+48 512 754 804</a></li><li><span>HR</span><a href="tel:+48530548459">+48 530 548 459</a></li><li><span>Careers (recruitment)</span><a href="tel:+48510942923">+48 510 942 923</a></li><li><span>E-mail</span><a href="mailto:biuro@servicetech.com.pl" style="font-size:clamp(19px,1.6vw,24px)">biuro@servicetech.com.pl</a></li></ul>
   </div>
-  <form class="form" id="form" action="#" method="post" novalidate>
+  <form class="form" id="form" action="../formularz.php" method="post" novalidate>
+    <input type="hidden" name="lang" value="en">
     <h2>Write to us</h2>
     <div class="pola">
       <div class="pole"><label for="f1">Full name *</label><input id="f1" name="imie" autocomplete="name" required></div>
@@ -62,7 +63,9 @@
       <div class="pole cala"><label for="f3">E-mail address *</label><input id="f3" name="email" type="email" autocomplete="email" required></div>
       <div class="pole cala"><label for="f4">Your message *</label><textarea id="f4" name="tresc" required></textarea></div>
     </div>
-    <label class="zgoda"><input type="checkbox" name="zgoda" required><span>I consent to the processing of my data in order to reply to my message. The data controller is Service Tech Sp. z o.o., ul. Kościuszki 42G, 37-530 Sieniawa. Details in the <a href="privacy-policy.html">Privacy policy</a>.</span></label>
+    <div class="hp" aria-hidden="true"><label for="fhp">www</label><input id="fhp" name="www" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="ts" value="">
+    <label class="zgoda"><input type="checkbox" name="zgoda" value="1" required><span>I consent to the processing of my data in order to reply to my message. The data controller is Service Tech Sp. z o.o., ul. Kościuszki 42G, 37-530 Sieniawa. Details in the <a href="privacy-policy.html">Privacy policy</a>.</span></label>
     <button class="btn" type="submit">Send message</button>
     <p class="form-info" role="status" hidden></p>
   </form>

@@ -365,3 +365,8 @@ p{margin:0 0 1em}
   .hero-adr{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* formularz: pole-pułapka i komunikaty */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-info.blad{color:#B3261E}
+.form-info.ok{color:#14663A}

@@ -1,8 +1,8 @@
 (function () {
   var d = document, html = d.documentElement;
-  var T = { pl: ['Otwórz menu', 'Zamknij menu', 'Formularz zostanie podłączony do skrzynki biuro@servicetech.com.pl po uruchomieniu strony. Do tego czasu prosimy o kontakt telefoniczny lub e-mail.'],
-            de: ['Menü öffnen', 'Menü schließen', 'Das Formular wird nach dem Start der Seite mit dem Postfach biuro@servicetech.com.pl verbunden. Bis dahin bitten wir um Kontakt per Telefon oder E-Mail.'],
-            en: ['Open menu', 'Close menu', 'The form will be connected to biuro@servicetech.com.pl once the website goes live. Until then, please contact us by phone or e-mail.'] }[html.lang] || [];
+  var T = { pl: ['Otwórz menu', 'Zamknij menu', 'Formularz zacznie wysyłać wiadomości po uruchomieniu strony na servicetech.com.pl. Do tego czasu prosimy o kontakt telefoniczny lub e-mail: biuro@servicetech.com.pl.', 'Prosimy uzupełnić pola oznaczone gwiazdką i zaznaczyć zgodę.', 'Wysyłanie...'],
+            de: ['Menü öffnen', 'Menü schließen', 'Das Formular sendet Nachrichten nach dem Start der Seite auf servicetech.com.pl. Bis dahin bitten wir um Kontakt per Telefon oder E-Mail: biuro@servicetech.com.pl.', 'Bitte füllen Sie die mit * markierten Felder aus und bestätigen Sie die Einwilligung.', 'Wird gesendet...'],
+            en: ['Open menu', 'Close menu', 'The form will send messages once the website is live at servicetech.com.pl. Until then, please contact us by phone or e-mail: biuro@servicetech.com.pl.', 'Please fill in the fields marked with * and tick the consent box.', 'Sending...'] }[html.lang] || [];
   var burger = d.getElementById('burger'), menu = d.getElementById('menu');
   function zamknij() { menu.classList.remove('otw'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', T[0]); }
   burger.addEventListener('click', function () {
@@ -60,9 +60,23 @@
     lb.addEventListener('touchend', function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) pokaz(i + (dx < 0 ? 1 : -1)); tx = null; });
   }
 
-  // formularz w podglądzie nie wysyła wiadomości
+  // formularz: wysyłka do formularz.php (na serwerze strony); w podglądzie bez PHP komunikat zastępczy
   var form = d.getElementById('form');
-  if (form) form.addEventListener('submit', function (e) { e.preventDefault(); var inf = form.querySelector('.form-info'); inf.textContent = T[2]; inf.hidden = false; });
+  if (form) {
+    var ts = form.querySelector('[name="ts"]'); if (ts) ts.value = Date.now();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var inf = form.querySelector('.form-info'), btn = form.querySelector('[type="submit"]');
+      function info(t, k) { inf.textContent = t; inf.className = 'form-info ' + (k || ''); inf.hidden = false; }
+      if (!form.checkValidity()) { info(T[3], 'blad'); var zle = form.querySelector(':invalid'); if (zle) zle.focus(); return; }
+      btn.disabled = true; info(T[4], '');
+      fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { info(j.msg, j.ok ? 'ok' : 'blad'); if (j.ok) { form.reset(); if (ts) ts.value = Date.now(); } })
+        .catch(function () { info(T[2], 'blad'); })
+        .then(function () { btn.disabled = false; });
+    });
+  }
 
   // mapa Google dopiero po zgodzie
   var zgoda = null; try { zgoda = localStorage.getItem('st-zgoda'); } catch (e) {}
